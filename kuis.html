@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kuis TKA SD</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f0f8ff;
+        padding: 20px;
+    }
+    .container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 600px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+        text-align: center;
+    }
+    .question {
+        margin-bottom: 15px;
+    }
+    button {
+        padding: 10px;
+        width: 100%;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Kuis TKA SD</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. 7 + 5 = ?</p>
+<input type="radio" name="q1" value="a"> 11<br>
+<input type="radio" name="q1" value="b"> 12<br>
+<input type="radio" name="q1" value="c"> 13<br>
+</div>
+
+<div class="question">
+<p>2. 15 - 9 = ?</p>
+<input type="radio" name="q2" value="a"> 5<br>
+<input type="radio" name="q2" value="b"> 6<br>
+<input type="radio" name="q2" value="c"> 7<br>
+</div>
+
+<div class="question">
+<p>3. Matahari adalah...</p>
+<input type="radio" name="q3" value="a"> Planet<br>
+<input type="radio" name="q3" value="b"> Bintang<br>
+<input type="radio" name="q3" value="c"> Satelit<br>
+</div>
+
+<div class="question">
+<p>4. Antonim dari "besar" adalah...</p>
+<input type="radio" name="q4" value="a"> Tinggi<br>
+<input type="radio" name="q4" value="b"> Kecil<br>
+<input type="radio" name="q4" value="c"> Panjang<br>
+</div>
+
+<div class="question">
+<p>5. Presiden pertama Indonesia adalah...</p>
+<input type="radio" name="q5" value="a"> Soeharto<br>
+<input type="radio" name="q5" value="b"> Jokowi<br>
+<input type="radio" name="q5" value="c"> Soekarno<br>
+</div>
+
+<button type="button" onclick="cekJawaban()">Kirim Jawaban</button>
+
+</form>
+
+<h2 id="hasil"></h2>
+
+</div>
+
+<script>
+function cekJawaban() {
+    let skor = 0;
+
+    let jawaban = {
+        q1: "b",
+        q2: "b",
+        q3: "b",
+        q4: "b",
+        q5: "c"
+    };
+
+    for (let i = 1; i <= 5; i++) {
+        let soal = document.querySelector('input[name="q' + i + '"]:checked');
+        if (soal && soal.value === jawaban['q' + i]) {
+            skor++;
+        }
+    }
+
+    document.getElementById("hasil").innerHTML =
+        "Skor kamu: " + skor + " dari 5";
+}
+</script>
+
+</body>
+  </html>
